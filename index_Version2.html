@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mecânica Do Seu Zé</title>
+  <meta name="description" content="Mecânica Do Seu Zé — manutenção, reparos e peças de qualidade. Rua Bonfim, nº 899. Seu carro em boas mãos." />
+  <meta name="theme-color" content="#5d3a1a" />
+
+  <style>
+    :root{
+      --bg: #f5f2ef;
+      --brand: #5d3a1a;
+      --accent: #d2b48c;
+      --dark: #111;
+      --muted: #666;
+      --card: #fff;
+      --radius: 8px;
+      --max-width: 1100px;
+      --gap: 16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit}
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus{
+      left: 10px;
+      top: 10px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background:#000;
+      color:#fff;
+      z-index:1000;
+      border-radius:4px;
+    }
+
+    header{
+      background:var(--brand);
+      color: #fff;
+      padding: 20px 16px;
+      text-align:center;
+    }
+    header .wrap{
+      max-width:var(--max-width);
+      margin:auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    header h1{
+      margin:0;
+      font-size:1.4rem;
+    }
+    header p{margin:0;color: #f3e8df;font-weight:500}
+
+    nav{
+      background:#000;
+      padding:8px 16px;
+    }
+    nav .nav-wrap{
+      max-width:var(--max-width);
+      margin:auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:6px;
+      font-weight:600;
+      transition:opacity .15s ease, background .15s ease;
+    }
+    nav a:hover, nav a:focus{opacity:.9; background:rgba(255,255,255,0.03); outline:none}
+
+    /* Search input in nav */
+    .search-form {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-left:auto;
+    }
+    .search-input {
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid #333;
+      min-width:180px;
+      background:#111;
+      color:#fff;
+      font-weight:600;
+    }
+    .search-input::placeholder{color:#bbb}
+
+    /* Search results */
+    .search-results {
+      max-width:var(--max-width);
+      margin:8px auto;
+      padding:8px 16px;
+    }
+    .results-panel {
+      background:var(--card);
+      border-radius:8px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      padding:12px;
+      display:none;
+      list-style:none;
+      margin:0;
+      border:1px solid #eee;
+    }
+    .results-panel[aria-hidden="false"]{display:block}
+    .result-item{
+      padding:10px;
+      border-bottom:1px solid #f1f1f1;
+    }
+    .result-item:last-child{border-bottom:0}
+    .result-item a{
+      text-decoration:none;
+      color:var(--dark);
+      display:block;
+      font-weight:700;
+    }
+    .result-snippet{color:var(--muted); font-size:.95rem; margin-top:6px}
+
+    .hero{
+      padding:64px 16px;
+      background:linear-gradient(180deg, var(--accent), rgba(210,180,140,0.85));
+      text-align:center;
+    }
+    .hero h2{margin:0 0 8px 0; font-size:1.6rem}
+    .hero p{margin:0; color:var(--dark);font-weight:500}
+
+    main{max-width:var(--max-width); margin:24px auto; padding:0 16px;}
+
+    .section{margin-bottom:24px}
+    .section h2{margin:0 0 12px 0;font-size:1.25rem}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:var(--gap);
+    }
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-left:6px solid var(--brand);
+      border-radius:var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .card p{margin:0;color:var(--muted)}
+
+    /* Contact layout */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+    .contact-info p{margin:.4rem 0}
+    .btn{
+      display:inline-block;
+      background:var(--brand);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+    }
+    .btn.secondary{
+      background:#333;
+    }
+
+    form {
+      background:var(--card);
+      padding:16px;
+      border-radius:8px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    }
+    label{display:block;font-size:.9rem;margin-bottom:6px;color:var(--dark)}
+    input[type="text"], input[type="email"], textarea {
+      width:100%;
+      padding:10px;
+      border-radius:6px;
+      border:1px solid #ddd;
+      margin-bottom:12px;
+      font-size:1rem;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .form-row{display:flex; gap:10px}
+    .form-row .col{flex:1}
+
+    .footer{
+      background:#000;
+      color:#fff;
+      text-align:center;
+      padding:20px 16px;
+      margin-top:32px;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .cards{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      header .wrap{flex-direction:column; align-items:flex-start}
+      nav .nav-wrap{justify-content:space-around}
+      .search-form{width:100%; margin-top:8px}
+      .search-input{min-width:140px; width:100%}
+    }
+
+    /* Focus states for accessibility */
+    a:focus, button:focus, input:focus, textarea:focus{
+      outline:3px solid rgba(93,58,26,0.18);
+      outline-offset:2px;
+    }
+
+    /* highlight match in snippet */
+    .hl { background: #fff3b0; padding:0 2px; border-radius:2px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <div>
+        <h1>Mecânica Do Seu Zé</h1>
+        <p>Seu carro em boas mãos!</p>
+      </div>
+      <div aria-hidden="true" style="text-align:right;">
+        <small>Funcionamento: Segunda a Sábado — 08:00–18:00</small>
+      </div>
+    </div>
+  </header>
+
+  <nav role="navigation" aria-label="Menu principal">
+    <div class="nav-wrap">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre Nós</a>
+      <a href="#pecas">Peças</a>
+      <a href="#contato">Contato</a>
+
+      <!-- Search form in nav -->
+      <form id="siteSearch" class="search-form" role="search" aria-label="Pesquisar no site">
+        <input id="searchInput" class="search-input" type="search" placeholder="Pesquisar..." aria-label="Pesquisar no site" />
+        <!-- Hidden submit for accessibility (Enter works on input) -->
+        <button type="submit" style="display:none">Buscar</button>
+      </form>
+    </div>
+
+    <!-- Search results container -->
+    <div class="search-results" id="searchResults" aria-live="polite">
+      <ul class="results-panel" id="resultsList" aria-hidden="true"></ul>
+    </div>
+  </nav>
+
+  <section id="inicio" class="hero" aria-labelledby="hero-title">
+    <div style="max-width:var(--max-width); margin:auto;">
+      <h2 id="hero-title">Bem-vindo à Mecânica Do Seu Zé</h2>
+      <p>Experiência, confiança e serviço de qualidade há anos.</p>
+    </div>
+  </section>
+
+  <main id="main" role="main">
+    <section id="sobre" class="section" aria-labelledby="sobre-title">
+      <h2 id="sobre-title">Sobre Nós</h2>
+      <div class="card">
+        <p>Localizada na Rua Bonfim, nº 899, a Mecânica Do Seu Zé oferece manutenção completa, reparos e peças de alta qualidade. Trabalhamos com dedicação e honestidade para garantir o melhor para seu veículo.</p>
+      </div>
+    </section>
+
+    <section id="pecas" class="section" aria-labelledby="pecas-title">
+      <h2 id="pecas-title">Peças</h2>
+      <div class="cards" role="list">
+        <div class="card" role="listitem"><p>Peças originais e paralelas</p></div>
+        <div class="card" role="listitem"><p>Motores e componentes</p></div>
+        <div class="card" role="listitem"><p>Sistema de freios</p></div>
+        <div class="card" role="listitem"><p>Suspensão e direção</p></div>
+      </div>
+    </section>
+
+    <section id="contato" class="section" aria-labelledby="contato-title">
+      <h2 id="contato-title">Contato</h2>
+
+      <div class="contact-grid">
+        <div class="contact-info" aria-label="Informações de contato">
+          <div class="card">
+            <p><strong>Endereço:</strong> Rua Bonfim, nº 899</p>
+            <p><strong>Telefone:</strong> <a class="btn" href="tel:+559999999999" aria-label="Ligar para Mecânica Do Seu Zé">+55 (99) 99999-9999</a></p>
+            <p><strong>Email:</strong> <a href="mailto:contato@seuze.com" class="btn secondary">contato@seuze.com</a></p>
+            <p style="margin-top:12px">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua+Bonfim+899" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <form id="contactForm" aria-label="Formulário de contato">
+            <label for="name">Nome</label>
+            <input id="name" name="name" type="text" required placeholder="Seu nome" />
+
+            <label for="email">E‑mail</label>
+            <input id="email" name="email" type="email" required placeholder="seu@exemplo.com" />
+
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" required placeholder="Como podemos ajudar?"></textarea>
+
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="submit" class="btn">Enviar</button>
+            </div>
+
+            <p style="font-size:.85rem; color:var(--muted); margin-top:10px;">
+              O formulário abrirá seu cliente de e-mail padrão. Para envio direto via site, peça integração com um backend (SMTP/API).
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div style="max-width:var(--max-width); margin:auto;">
+      <p style="margin:0">Mecânica Do Seu Zé — Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- JSON-LD para SEO local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Mecânica Do Seu Zé",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Bonfim, nº 899",
+      "addressLocality": "",
+      "addressRegion": "",
+      "postalCode": ""
+    },
+    "telephone": "+559999999999",
+    "url": "",
+    "description": "Manutenção, reparos e peças para veículos. Atendimento honesto e de qualidade."
+  }
+  </script>
+
+  <script>
+    // ====== Client-side search implementation ======
+    (function () {
+      const input = document.getElementById('searchInput');
+      const resultsList = document.getElementById('resultsList');
+      const resultsPanel = resultsList;
+      const main = document.getElementById('main');
+
+      // Build searchable items: sections (h2) and card nodes
+      const items = [];
+
+      // Add section headings
+      main.querySelectorAll('section').forEach(section => {
+        const titleEl = section.querySelector('h2');
+        const text = Array.from(section.querySelectorAll('p, li, .card p'))
+          .map(n => n.textContent.trim()).join(' ');
+        const id = section.id || ('section-' + Math.random().toString(36).slice(2,9));
+        items.push({
+          type: 'section',
+          title: titleEl ? titleEl.textContent.trim() : '',
+          text: text,
+          targetEl: section,
+          anchor: '#' + id
+        });
+      });
+
+      // Add individual cards (more granular results)
+      main.querySelectorAll('.card').forEach((card, idx) => {
+        const title = card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : '';
+        const text = Array.from(card.querySelectorAll('p'))
+          .map(n => n.textContent.trim()).join(' ');
+        // ensure card has an id to link to
+        if (!card.id) card.id = 'card-' + idx;
+        items.push({
+          type: 'card',
+          title: title || (text.split('\n')[0]).slice(0,60),
+          text: text,
+          targetEl: card,
+          anchor: '#' + card.id
+        });
+      });
+
+      // Utility: escape regex
+      function escRE(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+      // Render results
+      function renderResults(results, query) {
+        resultsList.innerHTML = '';
+        if (!results.length) {
+          resultsList.setAttribute('aria-hidden', 'true');
+          return;
+        }
+
+        results.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'result-item';
+
+          const a = document.createElement('a');
+          a.href = item.anchor;
+          a.textContent = item.title || item.text.slice(0,60);
+          a.addEventListener('click', function (ev) {
+            // smooth scroll to the target element instead of default anchor jump
+            ev.preventDefault();
+            item.targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // set focus for screen reader context
+            item.targetEl.setAttribute('tabindex', '-1');
+            item.targetEl.focus();
+            // hide results after click
+            resultsList.setAttribute('aria-hidden', 'true');
+          });
+
+          li.appendChild(a);
+
+          if (item.text) {
+            let snippet = item.text;
+            if (query) {
+              try {
+                const re = new RegExp(escRE(query), 'ig');
+                snippet = snippet.replace(re, function (m) { return '<span class="hl">' + m + '</span>'; });
+              } catch (e) { /* ignore regex errors */ }
+            }
+            const p = document.createElement('div');
+            p.className = 'result-snippet';
+            p.innerHTML = (snippet.length > 200) ? snippet.slice(0,200) + '…' : snippet;
+            li.appendChild(p);
+          }
+
+          resultsList.appendChild(li);
+        });
+
+        resultsList.setAttribute('aria-hidden', 'false');
+      }
+
+      // Simple debounce
+      function debounce(fn, wait) {
+        let t;
+        return function () {
+          clearTimeout(t);
+          t = setTimeout(() => fn.apply(this, arguments), wait);
+        };
+      }
+
+      function doSearch(q) {
+        const qtrim = (q || '').trim();
+        if (!qtrim) {
+          resultsList.setAttribute('aria-hidden', 'true');
+          return;
+        }
+        const qlc = qtrim.toLowerCase();
+        const filtered = items
+          .map(it => ({
+            it,
+            score: (
+              (it.title && it.title.toLowerCase().includes(qlc) ? 20 : 0) +
+              (it.text && it.text.toLowerCase().includes(qlc) ? 10 : 0)
+            )
+          }))
+          .filter(x => x.score > 0)
+          .sort((a,b) => b.score - a.score)
+          .slice(0,20)
+          .map(x => x.it);
+
+        renderResults(filtered, qtrim);
+      }
+
+      const debouncedSearch = debounce(doSearch, 160);
+
+      // update search on input
+      input.addEventListener('input', function (e) {
+        debouncedSearch(e.target.value);
+      });
+
+      // pressing Escape clears and closes results
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          input.value = '';
+          resultsList.setAttribute('aria-hidden', 'true');
+          input.blur();
+        }
+      });
+
+      // prevent form submit (we want client-side)
+      document.getElementById('siteSearch').addEventListener('submit', function (e) {
+        e.preventDefault();
+        doSearch(input.value);
+      });
+
+      // close results when clicking outside
+      document.addEventListener('click', function (e) {
+        const inside = e.composedPath().some(el => el === resultsList || el === input);
+        if (!inside) resultsList.setAttribute('aria-hidden', 'true');
+      });
+
+      // If page loaded with hash, ensure smooth scroll target is focusable
+      if (location.hash) {
+        const target = document.querySelector(location.hash);
+        if (target) {
+          setTimeout(() => {
+            target.setAttribute('tabindex', '-1');
+            target.focus();
+          }, 300);
+        }
+      }
+    })();
+  </script>
+
+  <!-- Form behavior (unchanged) -->
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = encodeURIComponent(document.getElementById('name').value.trim());
+      var email = encodeURIComponent(document.getElementById('email').value.trim());
+      var message = encodeURIComponent(document.getElementById('message').value.trim());
+      var subject = encodeURIComponent('Contato pelo site - ' + (name || 'Sem nome'));
+      var body = encodeURIComponent('Nome: ') + name + '%0D%0A' + encodeURIComponent('Email: ') + email + '%0D%0A%0D%0A' + message;
+      var mailto = 'mailto:contato@seuze.com?subject=' + subject + '&body=' + body;
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
